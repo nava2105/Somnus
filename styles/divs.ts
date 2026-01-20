@@ -16,6 +16,10 @@ export const divs = StyleSheet.create({
     centerItems: {
         alignItems: 'center',
     },
+    center: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
     button: {
         alignItems: 'center',
         justifyContent: 'center',

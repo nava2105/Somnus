@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 export const buttons = StyleSheet.create({
+    // SLEEP START
     primary: {
         padding: 16,
         borderRadius: 12,

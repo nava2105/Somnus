@@ -3,7 +3,7 @@
  * Responsive + Themed
  */
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Pressable, useWindowDimensions } from 'react-native';
 import { View, Text } from '@/components/Themed';
 import Colors from '@/constants/Colors';
@@ -22,7 +22,6 @@ type SelectionMode = 'hour' | 'minute';
 
 export default function AnalogClock({
                                         onTimeChange,
-                                        onNext,
                                         initialHour = 12,
                                         initialMinute = 0,
                                         initialIsPM = true,
