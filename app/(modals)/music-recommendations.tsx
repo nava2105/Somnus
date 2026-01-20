@@ -1,15 +1,17 @@
-import { StyleSheet, Pressable } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { View, Text } from '@/components/Themed';
+import {typography} from "@/styles";
+import {ThemedButton} from "@/components/ThemedButton";
 
 export default function MusicRecommendationsScreen() {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Music Recommendations</Text>
-
-            <Pressable onPress={() => router.back()}>
-                <Text>Close</Text>
-            </Pressable>
+            <Text style={typography.titleL}>Music Recommendations</Text>
+            <ThemedButton
+                title={"Close"}
+                onPress={() => router.back()}>
+            </ThemedButton>
         </View>
     );
 }

@@ -26,7 +26,7 @@ const BASE_ICON_MARGIN = 8;
 
 const HORIZONTAL_PADDING = 10;
 const VERTICAL_MARGIN = 5;
-const BOTTOM_PADDING = 30;
+const BOTTOM_PADDING = 20;
 const PRESSED_OPACITY = 0.5;
 
 interface BodyActionLinkProps {

@@ -1,11 +1,12 @@
 import { StyleSheet, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import { View, Text } from '@/components/Themed';
+import {typography} from "@/styles";
 
 export default function ConfigurationsScreen() {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Settings</Text>
+            <Text style={typography.titleL}>Settings</Text>
 
             <Pressable
                 style={styles.card}

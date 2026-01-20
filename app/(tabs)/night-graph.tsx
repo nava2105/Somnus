@@ -1,21 +1,38 @@
-import { StyleSheet, Pressable } from 'react-native';
-import { router } from 'expo-router';
+import { StyleSheet } from 'react-native';
 import { View, Text } from '@/components/Themed';
+import { typography } from '@/styles';
+import NightGraph from '@/components/NightGraph';
+import BodyActionLink from '@/components/BodyActionLink';
 
 export default function NightGraphScreen() {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Night Graph</Text>
+            {/* Title */}
+            <Text style={typography.titleL}>Night Graph</Text>
 
-            <Pressable style={styles.card} onPress={() => router.push('/(modals)/monthly-graph')}>
-                <Text>View Monthly Graph</Text>
-            </Pressable>
+            {/* CENTER ZONE */}
+            <View style={styles.centerZone}>
+                <NightGraph />
+            </View>
+
+            {/* Bottom action */}
+            <BodyActionLink
+                href="/(modals)/monthly-graph"
+                label="Monthly history"
+                iconName="calendar"
+            />
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, padding: 24 },
-    title: { fontSize: 24, marginBottom: 24 },
-    card: { padding: 20, borderRadius: 16 },
+    container: {
+        flex: 1,
+        padding: 24,
+    },
+    centerZone: {
+        flex: 1,                    // ⬅️ takes remaining space
+        justifyContent: 'center',   // ⬅️ vertical centering
+        alignItems: 'center',
+    },
 });

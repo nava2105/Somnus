@@ -7,6 +7,12 @@ export const typography = StyleSheet.create({
         textAlign: 'center',
         marginBottom: 12,
     },
+    titleL: {
+        fontSize: 30,
+        fontWeight: '700',
+        textAlign: 'left',
+        marginBottom: 12,
+    },
     subtitle: {
         fontSize: 20,
         fontWeight: '700',
@@ -41,6 +47,21 @@ export const typography = StyleSheet.create({
     ampm: {
         fontSize: 18,
         marginLeft: 8,
+        opacity: 0.7,
+    },
+    // CALENDAR
+    monthText: {
+        fontSize: 18,
+        fontWeight: 'bold',
+    },
+    // NIGHT GRAPH
+    nightLabel: {
+        textAlign: 'center',
+        marginTop: 8,
+        opacity: 0.7,
+    },
+    nightLoadingText: {
+        marginTop: 8,
         opacity: 0.7,
     },
 });

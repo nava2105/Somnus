@@ -111,4 +111,48 @@ export const divs = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    // CALENDAR
+    monthHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 16,
+    },
+    monthHeaderRow: {
+        flexDirection: 'row',
+        marginBottom: 8,
+    },
+    monthHeaderText: {
+        textAlign: 'center',
+        opacity: 0.7,
+    },
+    monthRow: {
+        flexDirection: 'row',
+        marginBottom: 6,
+    },
+    monthCell: {
+        borderRadius: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    // NIGHT GRAPH
+    nightLoading: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    nightEmpty: {
+        flex: 1,
+        textAlign: 'center',
+        textAlignVertical: 'center',
+        opacity: 0.6,
+    },
+    nightGraphContainer: {
+        alignItems: 'center',
+    },
+    nightScrollBody: {
+        flexGrow: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
 });

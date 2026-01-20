@@ -15,7 +15,6 @@ interface Props {
 
 const MAX_ANGLE = 250;
 const START_ANGLE = 35;
-const STROKE_WIDTH = 40;
 const HOLE_SIZE = 0.85;
 
 export default function ArcChart({ sections, size }: Props) {

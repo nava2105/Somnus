@@ -1,18 +1,20 @@
-import { StyleSheet, Pressable, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { useWindowDimensions } from 'react-native';
 import { View, Text } from '@/components/Themed';
 import SleepStartButton from '@/components/SleepStartButton';
 import SleepSummary from '@/components/SleepSummary';
 import WeeklySleepChart from '@/components/WeeklySleepChart';
 import BodyActionLink from "@/components/BodyActionLink";
+import {divs, typography} from "@/styles";
 
 export default function HomeScreen() {
     const { width } = useWindowDimensions();
     const buttonSize = Math.min(width * 0.25, 140);
 
     return (
-        <View style={styles.container}>
-            <BodyActionLink href={'/(modals)/sleep-recommendations'} label={"Recommendations"} iconName={"list"} position={"right"}/>
+        <View style={divs.container}>
+            <Text style={typography.titleL}>Home</Text>
+
+            <BodyActionLink href={'/(modals)/sleep-recommendations'} label={"Recommendations"} iconName={"list"}/>
 
             <SleepSummary />
 
@@ -24,9 +26,3 @@ export default function HomeScreen() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 24 },
-    title: { fontSize: 26, marginBottom: 24 },
-    card: { padding: 20, borderRadius: 16, marginBottom: 16 },
-});
