@@ -1,23 +1,26 @@
 import { StyleSheet, Pressable, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { View, Text } from '@/components/Themed';
-import SleepStartButton from "@/components/SleepStartButton";
+import SleepStartButton from '@/components/SleepStartButton';
+import SleepSummary from '@/components/SleepSummary';
+import WeeklySleepChart from '@/components/WeeklySleepChart';
+import BodyActionLink from "@/components/BodyActionLink";
 
 export default function HomeScreen() {
     const { width } = useWindowDimensions();
     const buttonSize = Math.min(width * 0.25, 140);
+
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Good Evening 🌙</Text>
+            <BodyActionLink href={'/(modals)/sleep-recommendations'} label={"Recommendations"} iconName={"list"} position={"right"}/>
 
-            <Pressable style={styles.card} onPress={() => router.push('/(modals)/sleep-recommendations')}>
-                <Text>Sleep Recommendations</Text>
-            </Pressable>
+            <SleepSummary />
 
-            <Pressable style={styles.card} onPress={() => router.push('/(modals)/music-recommendations')}>
-                <Text>Music Recommendations</Text>
-            </Pressable>
             <SleepStartButton size={buttonSize} />
+            
+            <BodyActionLink href={'/(modals)/music-recommendations'} label={"Trouble sleeping"} iconName={"eye-slash"} position={"left"}/>
+
+            <WeeklySleepChart />
         </View>
     );
 }

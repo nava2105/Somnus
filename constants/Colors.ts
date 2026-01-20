@@ -1,36 +1,30 @@
-/**
- * Centralized color palette for Somnus app
- * Supports light and dark themes with semantic naming
- */
-
-const tintColorLight = '#2f95dc';
-const tintColorLight2 = '#DC762F';
-const tintColorDark = '#10B981';
-const tintColorDark2 = '#B91048';
-
 export default {
     light: {
         text: '#000000',
         secondaryText: '#565656',
         background: '#CAF0F8',
-        tint: tintColorLight,
-        tint2: tintColorLight2,
+        tint: '#2f95dc',
+        tint2: '#DC762F',
         tabIconDefault: '#565656',
-        tabIconSelected: tintColorLight,
+        tabIconSelected: '#2f95dc',
         cardBackground: '#90E0EF',
+
+        asleepColor: '#1E6091',
+        awakeColor: '#4DD4F3',
+        pickupColor: '#E07A3F',
     },
     dark: {
         text: '#ffffff',
         secondaryText: '#7D7D7D',
         background: '#0F172A',
-        tint: tintColorDark,
-        tint2: tintColorDark2,
+        tint: '#10B981',
+        tint2: '#B91048',
         tabIconDefault: '#7D7D7D',
-        tabIconSelected: tintColorDark,
+        tabIconSelected: '#10B981',
         cardBackground: '#1D192B',
+
+        asleepColor: '#047857',
+        awakeColor: '#5EEAD4',
+        pickupColor: '#D9466F',
     },
-    // Semantic colors for sleep states
-    awakeColor: '#FF8D28',
-    pickupColor: '#FF383C',
-    asleepColor: '#34C759',
 } as const;

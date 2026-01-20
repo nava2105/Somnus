@@ -99,4 +99,16 @@ export const divs = StyleSheet.create({
         resizeMode: 'contain',
         marginBottom: 16,
     },
+    leftAlign: {
+        alignItems: 'flex-start',
+    },
+    rightAlign: {
+        alignItems: 'flex-end',
+    },
+    // SCORE
+    score: {
+        position: 'absolute',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
