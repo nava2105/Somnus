@@ -1,22 +1,30 @@
-import { StyleSheet } from 'react-native';
 import { View, Text } from '@/components/Themed';
-import { typography } from '@/styles';
+import {divs, typography} from '@/styles';
 import NightGraph from '@/components/NightGraph';
 import BodyActionLink from '@/components/BodyActionLink';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useRefreshToken } from '@/storage/appStorage';
 
 export default function NightGraphScreen() {
+    const refreshToken = useRefreshToken();
+    const [refreshKey, setRefreshKey] = useState(0);
+
+    useFocusEffect(
+        useCallback(() => {
+            setRefreshKey(k => k + 1);
+        }, [refreshToken])
+    );
+
     return (
-        <View style={styles.container}>
-            {/* Title */}
+        <View style={divs.container}>
             <Text style={typography.titleL}>Night Graph</Text>
 
-            {/* CENTER ZONE */}
-            <View style={styles.centerZone}>
-                <NightGraph />
+            <View style={divs.centerZone}>
+                <NightGraph key={refreshKey} />
             </View>
-
-            {/* Bottom action */}
             <BodyActionLink
+
                 href="/(modals)/monthly-graph"
                 label="Monthly history"
                 iconName="calendar"
@@ -24,15 +32,3 @@ export default function NightGraphScreen() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        padding: 24,
-    },
-    centerZone: {
-        flex: 1,                    // ⬅️ takes remaining space
-        justifyContent: 'center',   // ⬅️ vertical centering
-        alignItems: 'center',
-    },
-});

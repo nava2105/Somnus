@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
 
 const KEYS = {
     HAS_SEEN_WELCOME: 'has_seen_welcome',
@@ -75,6 +76,23 @@ export const getSleepTimes = async (): Promise<StoredSleepTimes | null> => {
     return data ? JSON.parse(data) : null;
 };
 
+/* ───────────────────────── RECOMMENDATIONS ───────────────────────── */
+
+const PINNED_KEY = 'PINNED_RECOMMENDATIONS';
+
+export async function savePinnedRecommendations(recs: any[]) {
+    await AsyncStorage.setItem(PINNED_KEY, JSON.stringify(recs));
+}
+
+export async function getPinnedRecommendations(): Promise<any[]> {
+    const raw = await AsyncStorage.getItem(PINNED_KEY);
+    return raw ? JSON.parse(raw) : [];
+}
+
+export async function clearPinnedRecommendations() {
+    await AsyncStorage.removeItem(PINNED_KEY);
+}
+
 /* ───────────────────────── LOGS ───────────────────────── */
 
 export const printAppStorage = async (tag: string) => {
@@ -91,3 +109,40 @@ export const printAppStorage = async (tag: string) => {
     });
     console.log('────────────────────────────\n');
 };
+
+/* ───────────────────────── REFRESH ───────────────────────── */
+
+const REFRESH_KEY = 'refresh_token';
+
+export async function bumpRefreshToken() {
+    const value = Date.now().toString();
+    await AsyncStorage.setItem(REFRESH_KEY, value);
+}
+
+export async function getRefreshToken() {
+    return AsyncStorage.getItem(REFRESH_KEY);
+}
+
+export function useRefreshToken() {
+    const [token, setToken] = useState<string | null>(null);
+
+    useEffect(() => {
+        let mounted = true;
+
+        const load = async () => {
+            const value = await AsyncStorage.getItem(REFRESH_KEY);
+            if (mounted) setToken(value);
+        };
+
+        load();
+
+        const interval = setInterval(load, 500); // lightweight polling
+
+        return () => {
+            mounted = false;
+            clearInterval(interval);
+        };
+    }, []);
+
+    return token;
+}

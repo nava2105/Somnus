@@ -64,4 +64,23 @@ export const typography = StyleSheet.create({
         marginTop: 8,
         opacity: 0.7,
     },
+    // RECOMMENDATIONS
+    cardTitle: {
+        fontSize: 18,
+        fontWeight: '600',
+        flex: 1,
+    },
+
+    bodyS: {
+        fontSize: 14,
+    },
+
+    link: {
+        fontWeight: '600',
+    },
+
+    bodyLine: {
+        fontSize: 14,
+        lineHeight: 20,
+    },
 });

@@ -15,6 +15,7 @@ import {
 } from '@/sensors/AudioSensor';
 
 import { sleepRecordingService } from '@/services/SleepRecordingService';
+import { bumpRefreshToken } from '@/storage/appStorage';
 
 type SleepStartButtonProps = {
     /** Diameter of the button in pixels */
@@ -42,6 +43,7 @@ export default function SleepStartButton({
             stopMotionSensor();
             await stopAudioSensor();
             await sleepRecordingService.stopSession();
+            await bumpRefreshToken();
             setIsRecording(false);
         } else {
             sleepRecordingService.startSession();

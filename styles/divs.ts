@@ -35,6 +35,11 @@ export const divs = StyleSheet.create({
         paddingHorizontal: 16,
         width: '100%',
     },
+    centerZone: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
     // Clock
     active: {
         fontWeight: '700',
@@ -153,6 +158,28 @@ export const divs = StyleSheet.create({
     nightScrollBody: {
         flexGrow: 1,
         justifyContent: 'center',
+        alignItems: 'center',
+    },
+    // RECOMMENDATIONS
+    recommendationsContainer: {
+        flex: 1,
+        paddingHorizontal: 16,
+    },
+
+    recommendationsCard: {
+        width: '92%',
+        borderRadius: 18,
+        padding: 16,
+        marginVertical: 10,
+        shadowColor: '#000',
+        shadowOpacity: 0.08,
+        shadowRadius: 10,
+        elevation: 4,
+    },
+
+    recommendationsCardHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
         alignItems: 'center',
     },
 });
