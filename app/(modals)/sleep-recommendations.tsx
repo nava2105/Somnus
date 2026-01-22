@@ -1,7 +1,5 @@
 import { View } from '@/components/Themed';
 import { useEffect, useState, useCallback } from 'react';
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
 import RecommendationList from '@/components/RecommendationList';
 import { divs } from '@/styles';
 
@@ -21,7 +19,6 @@ import {
 import ModalHeader from "@/components/ModalHeader";
 
 export default function SleepRecommendationsScreen() {
-    const theme = useColorScheme() ?? 'light';
 
     const [loading, setLoading] = useState(true);
     const [pinned, setPinned] = useState<any[]>([]);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Image, Modal } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text } from '@/components/Themed';
 import { ThemedButton } from '@/components/ThemedButton';
 import { AvatarPicker } from '@/components/AvatarPicker';
@@ -11,6 +11,7 @@ import { getUser, saveProfile } from '@/storage/appStorage';
 import { saveProfileData } from '@/api/profile';
 
 export default function ProfileScreen() {
+    const { from } = useLocalSearchParams<{ from?: string }>();
     const [userName, setUserName] = useState('User');
     const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
     const [showAvatarPicker, setShowAvatarPicker] = useState(false);
@@ -65,7 +66,11 @@ export default function ProfileScreen() {
             profile_picture: selectedAvatar,
         });
 
-        router.push('/(onboarding)/times');
+        if (from === 'settings') {
+            router.back();
+        } else {
+            router.push('/(onboarding)/times');
+        }
     };
 
     /* ───────────────────────── UI ───────────────────────── */
@@ -103,7 +108,7 @@ export default function ProfileScreen() {
 
             <View style={divs.centerItems}>
                 <ThemedButton
-                    title="Continue"
+                    title= {from === 'settings' ? 'Save' : 'Continue'}
                     onPress={handleContinue}
                 />
             </View>

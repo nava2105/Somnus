@@ -146,3 +146,13 @@ export function useRefreshToken() {
 
     return token;
 }
+
+/* ───────────────────────── DELETE ALL ───────────────────────── */
+
+export const clearStorage = async () => {
+    try {
+        await AsyncStorage.clear();
+    } catch (err) {
+        console.error('Failed to clear AsyncStorage', err);
+    }
+};
