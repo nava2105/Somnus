@@ -7,7 +7,7 @@ import { AvatarPicker } from '@/components/AvatarPicker';
 import { AVATARS } from '@/constants/Avatars';
 import { divs, spaces, typography } from '@/styles';
 import { ThemedDateInput } from '@/components/ThemedDateInput';
-import { getUser } from '@/storage/appStorage';
+import { getUser, saveProfile } from '@/storage/appStorage';
 import { saveProfileData } from '@/api/profile';
 
 export default function ProfileScreen() {
@@ -54,6 +54,12 @@ export default function ProfileScreen() {
 
         await saveProfileData({
             user_id: user.user_id!,
+            birth_date: birthDate,
+            age,
+            profile_picture: selectedAvatar,
+        });
+
+        await saveProfile({
             birth_date: birthDate,
             age,
             profile_picture: selectedAvatar,

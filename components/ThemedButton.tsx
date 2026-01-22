@@ -42,7 +42,6 @@ export function ThemedButton({ title, style, ...props }: Props) {
                             borderRadius,
                             opacity: pressed ? 0.85 : 1,
                         },
-                        style,
                     ]}
                 >
                     <Text

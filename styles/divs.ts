@@ -167,7 +167,7 @@ export const divs = StyleSheet.create({
     },
 
     recommendationsCard: {
-        width: '92%',
+        width: '100%',
         borderRadius: 18,
         padding: 16,
         marginVertical: 10,

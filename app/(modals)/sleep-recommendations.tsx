@@ -1,9 +1,9 @@
-import { View, Text } from '@/components/Themed';
+import { View } from '@/components/Themed';
 import { useEffect, useState, useCallback } from 'react';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 import RecommendationList from '@/components/RecommendationList';
-import { typography, divs, spaces } from '@/styles';
+import { divs } from '@/styles';
 
 import {
     getPinnedRecommendations,
@@ -18,12 +18,10 @@ import {
     getSleepRecommendations,
 } from '@/api/recommendations';
 
-import { ThemedButton } from '@/components/ThemedButton';
-import { router } from 'expo-router';
+import ModalHeader from "@/components/ModalHeader";
 
 export default function SleepRecommendationsScreen() {
     const theme = useColorScheme() ?? 'light';
-    const colors = Colors[theme];
 
     const [loading, setLoading] = useState(true);
     const [pinned, setPinned] = useState<any[]>([]);
@@ -78,9 +76,7 @@ export default function SleepRecommendationsScreen() {
 
     return (
         <View style={divs.container}>
-            <Text style={typography.titleL}>
-                Sleep recommendations
-            </Text>
+            <ModalHeader title={"Sleep recommendations"}/>
 
             <RecommendationList
                 data={[...pinned, ...suggested]}
@@ -92,13 +88,6 @@ export default function SleepRecommendationsScreen() {
                     if (rec) togglePin(rec);
                 }}
             />
-
-            <View style={[divs.centerItems, spaces.bothSpaceLg]}>
-                <ThemedButton
-                    title="Close"
-                    onPress={() => router.back()}
-                />
-            </View>
         </View>
     );
 }

@@ -14,7 +14,8 @@ import MusicPlayer from '@/components/MusicPlayer';
 
 import { getRandomSongs, getSongRecommendations } from '@/api/music';
 import { musicPlaybackService } from '@/services/MusicPlaybackService';
-import {spaces, typography} from "@/styles";
+import { divs, typography } from "@/styles";
+import ModalHeader from "@/components/ModalHeader";
 
 export default function MusicRecommendationsScreen() {
     const theme = useColorScheme() ?? 'light';
@@ -104,7 +105,8 @@ export default function MusicRecommendationsScreen() {
     const list = playlist.length > 0 ? playlist : randomSongs;
 
     return (
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <View style={[divs.container, { backgroundColor: colors.background }]}>
+            <ModalHeader title={"Music recommendations"}/>
             <ScrollView
                 contentContainerStyle={[
                     styles.scroll,
@@ -112,10 +114,6 @@ export default function MusicRecommendationsScreen() {
                 ]}
                 showsVerticalScrollIndicator={false}
             >
-                <Text style={typography.titleL}>
-                    Music Recommendations
-                </Text>
-
                 <Text style={[typography.subtitleL, { color: colors.secondaryText }]}>
                     {playlist.length === 0 ? 'Choose a song' : 'Recommended for you'}
                 </Text>
@@ -167,7 +165,7 @@ export default function MusicRecommendationsScreen() {
 const styles = StyleSheet.create({
     container: { flex: 1 },
     scroll: {
-        paddingHorizontal: 20,
+        paddingHorizontal: 5,
         paddingTop: 24,
     },
     header: {

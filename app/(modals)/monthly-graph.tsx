@@ -1,14 +1,14 @@
 import { ActivityIndicator } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
-import { View, Text } from '@/components/Themed';
-import { divs, spaces, typography } from '@/styles';
-import { ThemedButton } from '@/components/ThemedButton';
+import {  useFocusEffect } from 'expo-router';
+import { View } from '@/components/Themed';
+import { divs } from '@/styles';
 import MonthlyGraph from '@/components/MonthlyGraph';
 import { getMonthlyData } from '@/api/graphs';
 import { getUser, useRefreshToken } from '@/storage/appStorage';
 import { useCallback, useState } from 'react';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
+import ModalHeader from "@/components/ModalHeader";
 
 export default function MonthlyGraphScreen() {
     const theme = useColorScheme() ?? 'light';
@@ -35,19 +35,13 @@ export default function MonthlyGraphScreen() {
 
     return (
         <View style={divs.container}>
-            <Text style={[typography.titleL, spaces.spaceXl]}>
-                Monthly history
-            </Text>
+            <ModalHeader title={"Monthly history"}/>
 
             {!data ? (
                 <ActivityIndicator color={colors.tint} />
             ) : (
                 <MonthlyGraph data={data} />
             )}
-
-            <View style={[divs.centerItems, spaces.bothSpaceLg]}>
-                <ThemedButton title="Close" onPress={() => router.back()} />
-            </View>
         </View>
     );
 }

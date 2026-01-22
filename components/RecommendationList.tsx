@@ -20,6 +20,7 @@ export default function RecommendationList({
                 item.id ?? item.recommendation_id
             }
             contentContainerStyle={spaces.spaceMd}
+            showsVerticalScrollIndicator={false}
             renderItem={({ item }) => {
                 const id = item.id ?? item.recommendation_id;
 

@@ -67,7 +67,7 @@ export type StoredSleepTimes = {
 
 const SLEEP_TIMES_KEY = 'sleep_times';
 
-export const saveSleepTimes = async (times: StoredSleepTimes) => {
+export const setSleepTimes = async (times: StoredSleepTimes) => {
     await AsyncStorage.setItem(SLEEP_TIMES_KEY, JSON.stringify(times));
 };
 

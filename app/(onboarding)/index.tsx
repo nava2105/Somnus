@@ -8,8 +8,7 @@ import { setHasSeenWelcome } from '@/storage/appStorage';
 export default function WelcomeScreen() {
     const handleGetStarted = async () => {
         await setHasSeenWelcome();
-        // router.push('/(onboarding)/auth');
-        router.push('./(tabs)');
+        router.push('/(onboarding)/auth');
     };
 
     return (
