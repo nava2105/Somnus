@@ -12,6 +12,10 @@ export default {
         asleepColor: '#1E6091',
         awakeColor: '#4DD4F3',
         pickupColor: '#E07A3F',
+
+        vinylBase: '#E6DFC9',
+        vinyGroove: '#CFC6A8',
+        vinylShine: '#fffae673',
     },
     dark: {
         text: '#ffffff',
@@ -26,5 +30,9 @@ export default {
         asleepColor: '#047857',
         awakeColor: '#5EEAD4',
         pickupColor: '#D9466F',
+
+        vinylBase: '#000000',
+        vinyGroove: '#ffffff18',
+        vinylShine: '#ffffff26',
     },
 } as const;

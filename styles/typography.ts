@@ -19,6 +19,12 @@ export const typography = StyleSheet.create({
         textAlign: 'center',
         marginBottom: 12,
     },
+    subtitleL: {
+        fontSize: 20,
+        fontWeight: '700',
+        textAlign: 'left',
+        marginBottom: 12,
+    },
     description: {
         fontSize: 16,
         textAlign: 'center',
